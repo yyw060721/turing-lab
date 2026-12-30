@@ -1,0 +1,25 @@
+{
+  "name": "turing-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "浏览器里的 Gray–Scott 反应扩散实验室：拖拽播种，观察图灵斑图的生长与演化（零依赖）",
+  "homepage": "https://yyw060721.github.io/turing-lab/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yyw060721/turing-lab.git"
+  },
+  "scripts": {
+    "test": "node test/simulation.test.cjs",
+    "preview": "node tools/preset-sheet.cjs preview.png 3000 180",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "reaction-diffusion",
+    "gray-scott",
+    "turing-pattern",
+    "canvas",
+    "generative"
+  ],
+  "license": "MIT",
+  "author": "yyw060721"
+}
