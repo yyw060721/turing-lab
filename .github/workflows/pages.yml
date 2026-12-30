@@ -23,10 +23,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 数值测试不通过就不发布，避免把坏掉的求解器推上演示站
       - name: 数值测试（不合格就不发布）
         run: node test/simulation.test.cjs
 
+      # 仓库首次部署需要在 Settings → Pages 把 Source 选成 "GitHub Actions"。
+      # enablement 会尝试自动开启；GITHUB_TOKEN 没有建站权限时它会报错，
+      # 这里用 continue-on-error 让流程继续走到 deploy-pages，由它给出明确提示。
       - uses: actions/configure-pages@v5
+        continue-on-error: true
         with:
           enablement: true
 

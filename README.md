@@ -8,6 +8,8 @@
 ![deps](https://img.shields.io/badge/dependencies-0-5eead4)
 
 > 在线演示：<https://yyw060721.github.io/turing-lab/>
+>
+> 首次部署需要在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**，之后每次 push 都会自动构建发布。
 
 ---
 
