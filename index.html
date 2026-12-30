@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turing Lab · 图灵斑图实验室</title>
+<meta name="description" content="在浏览器里实时运行 Gray–Scott 反应扩散方程，拖拽播种、调节 F/k，观察珊瑚、迷宫、蠕虫等图灵斑图的生长与演化。零依赖，纯前端计算。">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b12'/%3E%3Ccircle cx='26' cy='26' r='11' fill='none' stroke='%235eead4' stroke-width='5'/%3E%3Ccircle cx='40' cy='40' r='8' fill='none' stroke='%235eead4' stroke-width='5' opacity='.65'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view"></canvas>
+
+  <div id="stats" class="stats"></div>
+
+  <button id="showHud" class="show-hud" hidden>显示面板</button>
+
+  <aside id="hud" class="hud">
+    <header class="hud-head">
+      <div class="titles">
+        <h1>Turing Lab</h1>
+        <p>Gray–Scott 反应扩散 · 图灵斑图</p>
+      </div>
+      <button id="btnHide" class="icon-btn" title="隐藏面板 (H)" aria-label="隐藏面板">×</button>
+    </header>
+
+    <div class="chips" id="presets"></div>
+
+    <div class="meta" id="meta">F = 0.0545 · k = 0.0620</div>
+
+    <label class="slider-row">
+      <span class="k">F</span>
+      <input id="rngF" type="range" min="0.005" max="0.095" step="0.0002" value="0.0545">
+      <output id="valF">0.0545</output>
+    </label>
+    <label class="slider-row">
+      <span class="k">k</span>
+      <input id="rngK" type="range" min="0.030" max="0.075" step="0.0002" value="0.0620">
+      <output id="valK">0.0620</output>
+    </label>
+    <label class="slider-row">
+      <span class="k">对比</span>
+      <input id="rngC" type="range" min="0.10" max="0.60" step="0.01" value="0.36">
+      <output id="valC">0.36</output>
+    </label>
+
+    <div class="row">
+      <div class="swatches" id="swatches"></div>
+      <div class="seg" id="speedSeg">
+        <button type="button" data-speed="1">1×</button>
+        <button type="button" data-speed="2" class="on">2×</button>
+        <button type="button" data-speed="4">4×</button>
+      </div>
+    </div>
+
+    <div class="row actions">
+      <button id="btnPause" class="btn" type="button">暂停</button>
+      <button id="btnReset" class="btn" type="button">重新播种</button>
+      <button id="btnSeed" class="btn" type="button">换个种子</button>
+      <button id="btnJitter" class="btn" type="button">随机微调</button>
+      <button id="btnSave" class="btn" type="button">存图</button>
+      <button id="btnRecord" class="btn" type="button">录 6 秒</button>
+    </div>
+
+    <p class="tips">拖拽播种 · 右键擦除 · 空格暂停 · R 重置 · H 隐藏面板</p>
+  </aside>
+</main>
+
+<script src="src/simulation.js"></script>
+<script src="src/palettes.js"></script>
+<script src="src/presets.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
